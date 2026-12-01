@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:,">
+<title>Community Business Directory</title>
+<meta name="description" content="Businesses recommended by the Sacramento Muslim community.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Community Business Directory</h1>
+    <p>Had a good experience somewhere? <a class="form-link" href="#" target="_blank" rel="noopener">Click here to add it!</a></p>
+    <a class="btn form-link" href="#" target="_blank" rel="noopener">Add a Business</a>
+  </header>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name, service, city…" autocomplete="off" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <div id="count" aria-live="polite"></div>
+  </div>
+
+  <main id="out"><div class="msg">Loading…</div><noscript><div class="msg">Please enable JavaScript to view the directory.</div></noscript></main>
+
+  <footer>Listings are submitted by community members. Please verify details before visiting.
+    <br><a class="form-link" href="#" target="_blank" rel="noopener">Add or recommend a business</a></footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
