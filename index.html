@@ -11,25 +11,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
+<div class="page">
+  <header class="masthead">
     <h1>Community Business Directory</h1>
-    <p>Had a good experience somewhere? <a class="form-link" href="#" target="_blank" rel="noopener">Click here to add it!</a></p>
-    <a class="btn form-link" href="#" target="_blank" rel="noopener">Add a Business</a>
+    <p class="lede">Businesses recommended by members of the community. Had a good experience somewhere?
+      <a class="form-link" href="#" target="_blank" rel="noopener noreferrer">Recommend a business</a>.</p>
   </header>
 
-  <div class="controls">
-    <input id="q" type="search" placeholder="Search name, service, city…" autocomplete="off" aria-label="Search">
-    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-    <div id="count" aria-live="polite"></div>
+  <div class="search">
+    <label for="q" class="visually-hidden">Search</label>
+    <input id="q" type="search" placeholder="Search name, service, city" autocomplete="off" spellcheck="false">
+    <span id="count" aria-live="polite"></span>
   </div>
 
-  <main id="out"><div class="msg">Loading…</div><noscript><div class="msg">Please enable JavaScript to view the directory.</div></noscript></main>
+  <main id="out"><p class="msg">Loading…</p><noscript><p class="msg">Please enable JavaScript to view the directory.</p></noscript></main>
 
-  <footer>Listings are submitted by community members. Please verify details before visiting.
-    <br><a class="form-link" href="#" target="_blank" rel="noopener">Add or recommend a business</a></footer>
+  <footer class="colophon">
+    <p>Listings are submitted by community members and are not endorsements. Please confirm details before visiting.</p>
+    <p><a class="form-link" href="#" target="_blank" rel="noopener noreferrer">Recommend a business</a></p>
+  </footer>
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>

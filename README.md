@@ -2,13 +2,13 @@
 
 A static page that lists community-recommended businesses. It reads the
 **Public** tab of the directory spreadsheet (published to the web as CSV) and
-renders it as searchable, mobile-friendly cards. No server, no build step.
+renders it as a searchable, mobile-friendly A–Z list. No server, no build step.
 
 ## How it works
 
 - `index.html`: page shell
 - `style.css`: styles (light and dark)
-- `app.js`: fetches the published CSV, removes duplicates and hidden listings, renders by category
+- `app.js`: fetches the published CSV, removes duplicates and hidden listings, renders the list
 
 New entries in the Public tab appear on the page within about 5 minutes
 (Google refreshes published sheets on its own schedule).
