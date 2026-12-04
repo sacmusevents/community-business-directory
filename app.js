@@ -2,22 +2,21 @@
 const CSV_URL  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRmVZQ0f537xpsWh2lXgKJmIojdU59DQbJuKkeWDYd1DW7brCipcMQJ1kOYOR0wjUD1yeLJBmk8cuKx/pub?gid=936441703&single=true&output=csv';
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScfOWxyGJFPgggzYmpKAQhx07oTJWhnPPdN04j9QIT9g9dB9g/viewform';
 /* Columns are matched by header text, so renaming or reordering
-   sheet columns is fine as long as these words still appear.
-   Columns not listed here (e.g. Category) are ignored. */
+   sheet columns is fine as long as these words still appear. */
 const COLUMN_MATCH = {
   name:     /name/i,
   desc:     /description/i,
+  category: /category/i,
   home:     /home.?based/i,
   website:  /website|url/i,
   address:  /address|location/i,
   email:    /e-?mail/i,
   phone:    /phone/i,
 };
-/* Listings hidden from the page (match by business name, case-insensitive).
-   Prefer removing rows from the sheet's Public tab; this is a quick override. */
-const HIDE = [
-  '3D Heating And Air,LLC',
-];
+/* Only listings whose Category starts with this text are shown.
+   Category is used for this filter only; it is not displayed or searched.
+   Set to '' to show every listing. */
+const CATEGORY_PREFIX = 'Auto';
 /* ==================================================== */
 
 document.querySelectorAll('.form-link').forEach(a => a.href = FORM_URL);
@@ -50,7 +49,6 @@ const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const digits = s => s.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 const isEmail = s => /^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(s);
 const isPhone = s => /^\+?[\d\s().-]{7,}$/.test(s);
-const hidden = new Set(HIDE.map(norm));
 const ext = 'target="_blank" rel="noopener noreferrer"';
 
 function phoneLink(s) {
@@ -91,9 +89,9 @@ function buildItems(rows) {
   const get = (r, k) => idx[k] >= 0 ? clean(r[idx[k]]) : '';
 
   return rows.slice(1).map(r => ({
-    name: get(r, 'name'), desc: get(r, 'desc'), home: get(r, 'home'),
+    name: get(r, 'name'), desc: get(r, 'desc'), category: get(r, 'category'), home: get(r, 'home'),
     website: get(r, 'website'), address: get(r, 'address'), email: get(r, 'email'), phone: get(r, 'phone'),
-  })).filter(it => it.name && !hidden.has(norm(it.name)))
+  })).filter(it => it.name && it.category.toLowerCase().startsWith(CATEGORY_PREFIX.toLowerCase()))
     .reduce(mergeDuplicates, [])
     .map(it => ({ ...it,
       desc: /^no additional info/i.test(it.desc) ? '' : it.desc,
